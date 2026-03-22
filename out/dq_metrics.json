@@ -1,0 +1,8 @@
+{
+  "total_records": 1048575,
+  "inserted_records": 1037177,
+  "error_records": 11398,
+  "error_rate_pct": 1.09,
+  "conformity_rate_pct": 98.91,
+  "tests_failed": []
+}
