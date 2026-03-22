@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: stg_transactions
+    description: "Staging model: raw CSV ingested and typed with simple error/anomaly flags."
+    columns:
+      - name: timestamp_raw
+        description: "Original timestamp string from source."
+      - name: timestamp
+        description: "Parsed timestamp (UTC) using try_cast."
+      - name: transaction_type
+        description: "Lowercased transaction type."
+      - name: receiving_address
+        description: "Receiving address normalized by trim."
+      - name: amount
+        description: "Parsed numeric amount."
+      - name: risk_score
+        description: "Parsed numeric risk score."
+      - name: location_region
+        description: "Normalized location region (trim)."
+
+  - name: int_clean_transactions
+    description: "Intermediate model containing only valid records (errors removed)."
+
+  - name: mart_avg_risk_by_region
+    description: "Mart: avg risk_score by location_region (descending)."
+
+  - name: mart_top3_latest_sales
+    description: "Mart: top 3 receiving_address by amount, considering only the latest sale per address."
